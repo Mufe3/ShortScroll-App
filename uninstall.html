@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShortScroll — Uninstall Feedback</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B0B14',
+              card: '#131320',
+              border: '#252538',
+              purple: '#6366F1',
+              cyan: '#38BDF8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+    }
+    .reason-chip.selected {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: rgba(129, 140, 248, 0.85);
+      color: #c7d2fe;
+    }
+    .star-btn.active {
+      color: #fbbf24;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-gray-100 min-h-screen flex flex-col items-center justify-center p-4 sm:p-6">
+  <div class="w-full max-w-lg rounded-2xl bg-brand-card border border-brand-border shadow-2xl p-6 sm:p-8">
+    <!-- Header -->
+    <div class="flex items-center gap-3 mb-5">
+      <img src="assets/logo.png" alt="ShortScroll" class="w-10 h-10 rounded-xl object-contain" onerror="this.style.display='none'" />
+      <div>
+        <h1 class="text-xl font-bold tracking-tight text-white notranslate" translate="no">ShortScroll</h1>
+        <p class="text-xs text-gray-400">Sorry to see you go! Help us make it better.</p>
+      </div>
+    </div>
+
+    <!-- Form State -->
+    <form id="feedbackForm" class="space-y-5">
+      <!-- Rating -->
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">
+          Overall Experience
+        </label>
+        <div class="flex items-center gap-2" id="starRow">
+          <button type="button" class="star-btn text-3xl text-gray-600 transition-transform" data-star="1" aria-label="1 star">★</button>
+          <button type="button" class="star-btn text-3xl text-gray-600 transition-transform" data-star="2" aria-label="2 stars">★</button>
+          <button type="button" class="star-btn text-3xl text-gray-600 transition-transform" data-star="3" aria-label="3 stars">★</button>
+          <button type="button" class="star-btn text-3xl text-gray-600 transition-transform" data-star="4" aria-label="4 stars">★</button>
+          <button type="button" class="star-btn text-3xl text-gray-600 transition-transform" data-star="5" aria-label="5 stars">★</button>
+          <span id="ratingText" class="ml-2 text-xs text-gray-400"></span>
+        </div>
+      </div>
+
+      <!-- Quick Reasons -->
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">
+          Why did you uninstall? <span class="font-normal text-gray-500">(optional)</span>
+        </label>
+        <div class="flex flex-wrap gap-2" id="reasonChips">
+          <button type="button" class="reason-chip text-xs px-3 py-1.5 rounded-full border border-brand-border bg-white/5 text-gray-300 hover:border-indigo-400/60 transition" data-reason="Auto-scroll didn't work on a site">Auto-scroll didn't work</button>
+          <button type="button" class="reason-chip text-xs px-3 py-1.5 rounded-full border border-brand-border bg-white/5 text-gray-300 hover:border-indigo-400/60 transition" data-reason="PiP or audio issue">PiP / Audio issue</button>
+          <button type="button" class="reason-chip text-xs px-3 py-1.5 rounded-full border border-brand-border bg-white/5 text-gray-300 hover:border-indigo-400/60 transition" data-reason="Missing a feature">Missing a feature</button>
+          <button type="button" class="reason-chip text-xs px-3 py-1.5 rounded-full border border-brand-border bg-white/5 text-gray-300 hover:border-indigo-400/60 transition" data-reason="Switched to ShortScroll Desktop">Switched to Desktop App</button>
+          <button type="button" class="reason-chip text-xs px-3 py-1.5 rounded-full border border-brand-border bg-white/5 text-gray-300 hover:border-indigo-400/60 transition" data-reason="No longer needed">No longer needed</button>
+        </div>
+      </div>
+
+      <!-- Message -->
+      <div>
+        <label for="messageInput" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">
+          Anything we should fix or improve?
+        </label>
+        <textarea
+          id="messageInput"
+          rows="3"
+          maxlength="1000"
+          placeholder="Tell us which site (YouTube, TikTok, Instagram, Facebook) or issue you ran into..."
+          class="w-full rounded-xl bg-brand-dark border border-brand-border px-3.5 py-2.5 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-indigo-500 resize-none"
+        ></textarea>
+      </div>
+
+      <p id="errorMsg" class="hidden text-xs text-rose-400"></p>
+
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <a href="index.html" class="text-xs text-gray-400 hover:text-gray-200 transition">← Back to ShortScroll</a>
+        <button
+          type="submit"
+          id="submitBtn"
+          class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-500 to-cyan-500 hover:opacity-95 transition shadow-lg disabled:opacity-50"
+        >
+          Send Feedback
+        </button>
+      </div>
+    </form>
+
+    <!-- Success State -->
+    <div id="successBox" class="hidden text-center py-6 space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl">
+        ✓
+      </div>
+      <h2 class="text-lg font-bold text-white">Thank you for your feedback!</h2>
+      <p class="text-sm text-gray-400 leading-relaxed">
+        Your input goes directly to the developer and helps improve ShortScroll for everyone.
+      </p>
+      <div class="pt-2 flex flex-wrap justify-center gap-3">
+        <a href="index.html" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-white transition">
+          Visit ShortScroll Website
+        </a>
+        <a href="https://microsoftedge.microsoft.com/addons/detail/opbgpapeedcfemiaobdecdalpiddojpp" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 transition">
+          Reinstall Extension
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <p class="mt-5 text-[11px] text-gray-500 text-center">
+    100% voluntary & anonymous — zero tracking, sent only when you click Send.
+  </p>
+
+  <script>
+    const SUPABASE_URL = 'https://oqzqfxpniitgpvwbihdb.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9xenFmeHBuaWl0Z3B2d2JpaGRiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwNTkzMzYsImV4cCI6MjExMDYzNTMzNn0.o7rLZxi7SH_4qw7R0Vbj7WwQEBqJhxzJvdsT8w76au4';
+
+    const params = new URLSearchParams(window.location.search);
+    const appVersion = params.get('v') || '1.2.0';
+    const sourceTag = params.get('src') || 'extension';
+
+    let selectedRating = 3;
+    const selectedReasons = new Set();
+
+    const ratingLabels = {
+      1: 'Poor',
+      2: 'Fair',
+      3: 'Okay',
+      4: 'Good',
+      5: 'Awesome!'
+    };
+
+    function renderStars() {
+      document.querySelectorAll('.star-btn').forEach((btn) => {
+        const s = Number(btn.dataset.star);
+        btn.classList.toggle('active', s <= selectedRating);
+      });
+      document.getElementById('ratingText').textContent = ratingLabels[selectedRating] || '';
+    }
+
+    document.querySelectorAll('.star-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedRating = Number(btn.dataset.star);
+        renderStars();
+      });
+    });
+    renderStars();
+
+    document.querySelectorAll('.reason-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const reason = chip.dataset.reason;
+        if (selectedReasons.has(reason)) {
+          selectedReasons.delete(reason);
+          chip.classList.remove('selected');
+        } else {
+          selectedReasons.add(reason);
+          chip.classList.add('selected');
+        }
+      });
+    });
+
+    function detectEnv() {
+      const ua = navigator.userAgent;
+      let browser = 'Chromium';
+      if (ua.includes('Edg/')) browser = 'Microsoft Edge';
+      else if (ua.includes('Brave')) browser = 'Brave';
+      else if (ua.includes('OPR/')) browser = 'Opera';
+      else if (ua.includes('Firefox/')) browser = 'Firefox';
+      else if (ua.includes('Chrome/')) browser = 'Google Chrome';
+
+      let os = 'Desktop';
+      if (ua.includes('Windows')) os = 'Windows';
+      else if (ua.includes('Linux')) os = 'Linux';
+      else if (ua.includes('Mac OS')) os = 'macOS';
+
+      return { browser, os };
+    }
+
+    document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submitBtn');
+      const errorMsg = document.getElementById('errorMsg');
+      const rawText = document.getElementById('messageInput').value.trim();
+      const reasonsArr = Array.from(selectedReasons);
+
+      const parts = ['[Uninstall]'];
+      if (reasonsArr.length > 0) parts.push(reasonsArr.join(', '));
+      if (rawText) parts.push(rawText);
+      const finalMessage = parts.join(' — ');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      errorMsg.classList.add('hidden');
+
+      const { browser, os } = detectEnv();
+      const payload = {
+        app_id: 'shortscroll',
+        app_name: 'ShortScroll',
+        app_version: appVersion,
+        rating: selectedRating,
+        message: finalMessage,
+        device_brand: sourceTag === 'extension' ? `${browser} Extension` : 'ShortScroll Web',
+        device_model: browser,
+        os_version: os,
+        created_at: new Date().toISOString(),
+      };
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/feedbacks`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=minimal',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        document.getElementById('feedbackForm').classList.add('hidden');
+        document.getElementById('successBox').classList.remove('hidden');
+      } catch (err) {
+        errorMsg.textContent = 'Failed to send feedback. Please check your internet connection and try again.';
+        errorMsg.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Feedback';
+      }
+    });
+  </script>
+</body>
+</html>
