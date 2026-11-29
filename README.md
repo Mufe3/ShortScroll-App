@@ -1,7 +1,8 @@
-﻿# ShortScroll (v1.0.0)
+﻿# ShortScroll (v1.2.0)
 
 [![Website](https://img.shields.io/badge/Website-Live-6366F1?style=flat&logo=googlechrome&logoColor=white)](https://mufe3.github.io/ShortScroll-App/)
 [![Latest Release](https://img.shields.io/github/v/release/Mufe3/ShortScroll-App?color=38BDF8&label=Release)](https://github.com/Mufe3/ShortScroll-App/releases/latest)
+[![Microsoft Edge Add-ons](https://img.shields.io/badge/Microsoft%20Edge-Add--ons-0078D7?logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/opbgpapeedcfemiaobdecdalpiddojpp)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Edge-22C55E)](https://github.com/Mufe3/ShortScroll-App/releases/latest)
 [![License](https://img.shields.io/badge/License-Proprietary-pink)](PRIVACY_POLICY.md)
 
@@ -16,7 +17,7 @@ Visit the official web page: **[https://mufe3.github.io/ShortScroll-App/](https:
 
 ---
 
-## 📦 Downloads (v1.0.0)
+## 📦 Downloads (v1.2.0)
 
 ### 🪟 Windows (64-bit)
 * **[ShortScroll-Windows-x64-Setup.exe](https://github.com/Mufe3/ShortScroll-App/releases/latest/download/ShortScroll-Windows-x64-Setup.exe)** — *1-Click Windows Installer (Recommended)*
@@ -27,7 +28,7 @@ Visit the official web page: **[https://mufe3.github.io/ShortScroll-App/](https:
 * **[ShortScroll-Linux-x64.tar.gz](https://github.com/Mufe3/ShortScroll-App/releases/latest/download/ShortScroll-Linux-x64.tar.gz)** — *Universal Portable for Fedora, Arch Linux, Manjaro, openSUSE*
 
 ### 🧩 Browser Extension
-* **[Get on Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/search/ShortScroll)** — *Official 1-Click Install*
+* **[Get on Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/opbgpapeedcfemiaobdecdalpiddojpp)** — *Official 1-Click Install*
 * *Chrome Web Store: Coming Soon*
 
 ---
